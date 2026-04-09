@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hello AI Collective — Reason. Solution. Scale.</title>
+<meta name="description" content="We help businesses find the reason for AI, build the right solution, and scale it across the organisation. Trusted by global brands.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0d0f3b;--navy-light:#1a1d5a;--indigo:#3b1f8e;--purple:#7b2fbe;--purple-light:#9b4fd6;--magenta:#d6196e;--magenta-light:#f0347f;--cyan:#00b4d8;--cyan-dark:#00889e;--cyan-light:#33d4f0;--white:#f5f5f0;--white-pure:#fff;--gray-100:#e8e8e3;--gray-200:#d0d0cb;--gray-300:#b4b2a9;--gray-400:#8a8a85;--gray-500:#6a6a65;--gray-600:#5a5a55;--gray-700:#3a3a38;--gray-800:#2a2a25;--gradient-primary:linear-gradient(135deg,var(--indigo),var(--purple));--gradient-hot:linear-gradient(135deg,var(--magenta),var(--purple));--gradient-cool:linear-gradient(135deg,var(--purple),var(--cyan));--gradient-full:linear-gradient(90deg,var(--magenta),var(--purple),var(--indigo),var(--cyan));--gradient-full-bright:linear-gradient(90deg,var(--magenta-light),var(--purple-light),var(--indigo),var(--cyan-light));--font-body:'DM Sans',system-ui,sans-serif;--max-w:1140px;--section-pad:clamp(64px,10vw,120px);--side-pad:clamp(20px,4vw,48px)}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--white);color:var(--gray-700);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none;transition:color .2s}
+img{max-width:100%;display:block}
+.container{max-width:var(--max-w);margin:0 auto;padding:0 var(--side-pad)}
+
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(245,245,240,.88);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:1px solid rgba(0,0,0,.05);transition:box-shadow .3s}
+.nav.scrolled{box-shadow:0 2px 32px rgba(13,15,59,.08)}
+.nav .container{display:flex;align-items:center;justify-content:space-between;height:68px}
+.nav-logo{display:flex;align-items:baseline;gap:2px;text-decoration:none}
+.nav-logo-hello{font-size:23px;font-weight:700;color:var(--navy);letter-spacing:-.5px}
+.nav-logo-ai{font-size:23px;font-weight:700;background:linear-gradient(135deg,var(--magenta),var(--purple),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:-.5px}
+.nav-logo-collective{font-size:9px;font-weight:700;color:var(--purple);letter-spacing:.16em;text-transform:uppercase;margin-left:5px;position:relative;top:-1px}
+.nav-links{display:flex;align-items:center;gap:32px;list-style:none}
+.nav-links a{font-size:14px;font-weight:500;color:var(--gray-600);position:relative}
+.nav-links a:hover{color:var(--navy)}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:2px;background:var(--gradient-full);border-radius:1px;transform:scaleX(0);transition:transform .3s}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-links .nav-cta{background:var(--gradient-primary);color:var(--white-pure)!important;padding:9px 24px;border-radius:24px;font-size:13px;font-weight:600;box-shadow:0 4px 16px rgba(59,31,142,.2);transition:opacity .2s,transform .2s}
+.nav-links .nav-cta::after{display:none}
+.nav-links .nav-cta:hover{opacity:.9;transform:translateY(-1px)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--navy);border-radius:1px}
+@media(max-width:768px){
+  .hamburger{display:flex}
+  .nav-links{display:none;position:absolute;top:68px;left:0;right:0;background:rgba(245,245,240,.98);backdrop-filter:blur(24px);flex-direction:column;padding:24px var(--side-pad) 32px;gap:20px;border-bottom:1px solid rgba(0,0,0,.06);box-shadow:0 16px 48px rgba(13,15,59,.08)}
+  .nav-links.open{display:flex}
+  .nav-links a{font-size:16px}
+  .nav-links a::after{display:none}
+}
+
+.hero{padding:150px 0 var(--section-pad);position:relative;overflow:hidden;text-align:center}
+.hero::before{content:'';position:absolute;top:-200px;right:-250px;width:800px;height:800px;background:radial-gradient(circle,rgba(123,47,190,.1) 0%,rgba(0,180,216,.05) 35%,transparent 65%);pointer-events:none;animation:fb1 20s ease-in-out infinite}
+.hero::after{content:'';position:absolute;bottom:-150px;left:-200px;width:700px;height:700px;background:radial-gradient(circle,rgba(214,25,110,.08) 0%,rgba(123,47,190,.04) 40%,transparent 65%);pointer-events:none;animation:fb2 25s ease-in-out infinite}
+@keyframes fb1{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(-30px,20px) scale(1.05)}66%{transform:translate(20px,-15px) scale(.97)}}
+@keyframes fb2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(25px,-20px) scale(1.04)}}
+.hero-label{font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;background:var(--gradient-full);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:18px}
+.hero h1{font-size:clamp(40px,6vw,64px);font-weight:700;color:var(--navy);line-height:1.08;letter-spacing:-1.5px;margin-bottom:22px}
+.hero-sub{font-size:clamp(16px,2vw,19px);color:var(--gray-600);max-width:540px;margin:0 auto 40px;line-height:1.7}
+
+.btn-primary{display:inline-block;background:var(--gradient-primary);color:var(--white-pure);padding:13px 34px;border-radius:28px;font-size:15px;font-weight:600;border:none;cursor:pointer;transition:opacity .2s,transform .3s,box-shadow .3s;text-decoration:none;box-shadow:0 4px 20px rgba(59,31,142,.25);font-family:var(--font-body)}
+.btn-primary:hover{opacity:.95;transform:translateY(-2px);box-shadow:0 8px 32px rgba(59,31,142,.35);color:var(--white-pure)}
+.btn-secondary{display:inline-block;border:2px solid var(--navy);color:var(--navy);padding:11px 32px;border-radius:28px;font-size:15px;font-weight:600;background:transparent;cursor:pointer;transition:background .3s,color .3s,transform .3s;text-decoration:none;font-family:var(--font-body)}
+.btn-secondary:hover{background:var(--navy);color:var(--white-pure);transform:translateY(-1px)}
+
+.trust{padding:52px 0;text-align:center;position:relative}
+.trust::before{content:'';position:absolute;top:0;left:8%;right:8%;height:2px;background:var(--gradient-full);border-radius:1px}
+.trust::after{content:'';position:absolute;bottom:0;left:8%;right:8%;height:2px;background:var(--gradient-full);border-radius:1px}
+.trust-label{font-size:13px;color:var(--gray-400);margin-bottom:22px}
+.trust-logos{display:flex;justify-content:center;align-items:center;gap:40px;flex-wrap:wrap}
+.trust-logos span{font-size:14px;font-weight:700;color:var(--gray-300);transition:color .3s}
+.trust-logos span:hover{color:var(--purple)}
+
+.section{padding:var(--section-pad) 0}
+.section-label{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;background:var(--gradient-hot);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:12px}
+.section-title{font-size:clamp(28px,4vw,42px);font-weight:700;color:var(--navy);line-height:1.12;letter-spacing:-.5px;margin-bottom:16px}
+.section-desc{font-size:16px;color:var(--gray-600);max-width:560px;line-height:1.7}
+
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:48px}
+@media(max-width:768px){.pillars{grid-template-columns:1fr}}
+.pillar-card{background:var(--white-pure);border-radius:20px;padding:36px 28px;border:1px solid var(--gray-100);transition:transform .4s,box-shadow .4s;position:relative;overflow:hidden}
+.pillar-card:hover{transform:translateY(-6px);box-shadow:0 16px 48px rgba(13,15,59,.08)}
+.pillar-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px}
+.pillar-card::after{content:'';position:absolute;top:0;right:0;width:140px;height:140px;border-radius:50%;opacity:.05;pointer-events:none;transform:translate(30%,-30%)}
+.pillar-card.reason::before{background:var(--gradient-hot)}
+.pillar-card.reason::after{background:var(--magenta)}
+.pillar-card.solution::before{background:var(--gradient-primary)}
+.pillar-card.solution::after{background:var(--purple)}
+.pillar-card.scale::before{background:var(--gradient-cool)}
+.pillar-card.scale::after{background:var(--cyan)}
+.pillar-label{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px}
+.pillar-card.reason .pillar-label{color:var(--magenta)}
+.pillar-card.solution .pillar-label{color:var(--purple)}
+.pillar-card.scale .pillar-label{color:var(--cyan-dark)}
+.pillar-title{font-size:21px;font-weight:700;color:var(--navy);margin-bottom:12px}
+.pillar-text{font-size:14px;color:var(--gray-600);line-height:1.7;margin-bottom:24px}
+.pillar-link{font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:6px;transition:gap .3s}
+.pillar-card.reason .pillar-link{color:var(--magenta)}
+.pillar-card.solution .pillar-link{color:var(--purple)}
+.pillar-card.scale .pillar-link{color:var(--cyan-dark)}
+.pillar-link:hover{gap:10px}
+
+.gradient-divider{height:3px;border-radius:2px;background:var(--gradient-full-bright)}
+.cta-section{padding:var(--section-pad) 0;text-align:center;position:relative;overflow:hidden}
+.cta-section::before{content:'';position:absolute;top:50%;left:50%;width:600px;height:600px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(123,47,190,.06) 0%,transparent 60%);pointer-events:none}
+.cta-section .section-title{margin-bottom:12px}
+.cta-section .section-desc{margin:0 auto 36px;text-align:center}
+
+.service-block{padding:var(--section-pad) 0;border-bottom:1px solid var(--gray-100)}
+.service-block:last-of-type{border-bottom:none}
+.service-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+@media(max-width:768px){.service-grid{grid-template-columns:1fr;gap:32px}}
+.service-points{list-style:none;margin-top:24px}
+.service-points li{padding:16px 0;border-bottom:1px solid var(--gray-100);font-size:15px;color:var(--gray-600);line-height:1.65;display:flex;gap:14px;align-items:flex-start}
+.service-points li:last-child{border-bottom:none}
+.service-points .point-marker{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:8px}
+
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
+@media(max-width:768px){.tiers{grid-template-columns:1fr}}
+.tier-card{background:var(--white-pure);border-radius:20px;padding:36px 28px;border:1px solid var(--gray-100);transition:transform .4s,box-shadow .4s}
+.tier-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(13,15,59,.08)}
+.tier-card.featured{border:2px solid var(--purple);box-shadow:0 8px 32px rgba(123,47,190,.12)}
+.tier-name{font-size:20px;font-weight:700;color:var(--navy);margin-bottom:8px}
+.tier-desc{font-size:14px;color:var(--gray-600);line-height:1.6;margin-bottom:24px}
+.tier-features{list-style:none}
+.tier-features li{font-size:14px;color:var(--gray-600);padding:10px 0;border-bottom:1px solid var(--gray-100);display:flex;align-items:center;gap:10px}
+.tier-features li:last-child{border-bottom:none}
+.tier-check{width:20px;height:20px;border-radius:50%;background:rgba(123,47,190,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.tier-check svg{width:11px;height:11px}
+
+.team-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:48px}
+@media(max-width:768px){.team-grid{grid-template-columns:1fr}}
+.team-card{background:var(--white-pure);border-radius:20px;border:1px solid var(--gray-100);overflow:hidden;transition:transform .4s,box-shadow .4s}
+.team-card:hover{transform:translateY(-6px);box-shadow:0 16px 48px rgba(13,15,59,.08)}
+.team-photo{width:100%;height:300px;background:linear-gradient(135deg,rgba(59,31,142,.08),rgba(0,180,216,.06));display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:700;color:var(--gray-300);position:relative;overflow:hidden}
+.team-photo::after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:var(--gradient-full)}
+.team-info{padding:28px 24px 32px}
+.team-name{font-size:22px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.team-role{font-size:13px;font-weight:700;background:var(--gradient-hot);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:16px}
+.team-bio{font-size:14px;color:var(--gray-600);line-height:1.75}
+
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+@media(max-width:768px){.contact-grid{grid-template-columns:1fr;gap:40px}}
+.contact-form input,.contact-form textarea,.contact-form select{width:100%;padding:13px 18px;border:1.5px solid var(--gray-200);border-radius:12px;font-family:var(--font-body);font-size:14px;background:var(--white-pure);color:var(--gray-700);transition:border-color .3s,box-shadow .3s;outline:none}
+.contact-form input:focus,.contact-form textarea:focus,.contact-form select:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(123,47,190,.1)}
+.contact-form label{display:block;font-size:13px;font-weight:600;color:var(--gray-700);margin-bottom:6px}
+.form-group{margin-bottom:20px}
+.office-card{background:var(--white-pure);border-radius:14px;border:1px solid var(--gray-100);padding:22px 24px;margin-bottom:16px;position:relative;overflow:hidden;transition:border-color .3s}
+.office-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%}
+.office-card:nth-child(1)::before{background:var(--magenta)}
+.office-card:nth-child(2)::before{background:var(--purple)}
+.office-card:nth-child(3)::before{background:var(--cyan)}
+.office-card:hover{border-color:var(--gray-200)}
+.office-card h4{font-size:16px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.office-card p{font-size:14px;color:var(--gray-500);line-height:1.5}
+
+.faq-item{border-bottom:1px solid var(--gray-100);padding:22px 0}
+.faq-item:first-child{border-top:1px solid var(--gray-100)}
+.faq-q{font-size:16px;font-weight:600;color:var(--navy);cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:color .3s}
+.faq-q:hover{color:var(--purple)}
+.faq-q::after{content:'+';font-size:22px;font-weight:400;color:var(--purple);transition:transform .4s;flex-shrink:0;margin-left:16px}
+.faq-item.open .faq-q::after{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .5s ease,padding .4s;font-size:14px;color:var(--gray-600);line-height:1.7}
+.faq-item.open .faq-a{max-height:300px;padding-top:14px}
+
+.footer{background:var(--navy);color:rgba(255,255,255,.7);padding:64px 0 40px;position:relative;overflow:hidden}
+.footer::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gradient-full-bright)}
+.footer::after{content:'';position:absolute;bottom:-200px;right:-200px;width:500px;height:500px;background:radial-gradient(circle,rgba(123,47,190,.1) 0%,transparent 60%);pointer-events:none}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px}
+@media(max-width:768px){.footer-grid{grid-template-columns:1fr 1fr;gap:32px}}
+@media(max-width:480px){.footer-grid{grid-template-columns:1fr}}
+.footer-brand p{font-size:14px;line-height:1.7;color:rgba(255,255,255,.4);margin-top:14px;max-width:280px}
+.footer h4{font-size:13px;font-weight:700;color:rgba(255,255,255,.9);margin-bottom:16px}
+.footer ul{list-style:none}
+.footer ul li{margin-bottom:10px}
+.footer ul a{font-size:14px;color:rgba(255,255,255,.45);transition:color .2s}
+.footer ul a:hover{color:var(--cyan-light)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:24px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:rgba(255,255,255,.3)}
+@media(max-width:480px){.footer-bottom{flex-direction:column;gap:8px}}
+
+.fade-in{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+
+.page-section{display:none}
+.page-section.active{display:block}
+
+.page-divider{height:4px;background:var(--gradient-full-bright);position:relative}
+.page-divider::before{content:'';position:absolute;top:-20px;left:0;right:0;height:20px;background:linear-gradient(to bottom,transparent,rgba(13,15,59,.02))}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="container">
+    <a href="#" class="nav-logo" onclick="showPage('home');return false">
+      <span class="nav-logo-hello">Hello</span><span class="nav-logo-ai">AI</span>
+      <span class="nav-logo-collective">Collective</span>
+    </a>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#" onclick="showPage('services');return false">Services</a></li>
+      <li><a href="#" onclick="showPage('team');return false">Team</a></li>
+      <li><a href="#" onclick="showPage('contact');return false">Contact</a></li>
+      <li><a href="#" class="nav-cta" onclick="showPage('contact');return false">Talk to us</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════════════ HOME ════════════════════════════════════════ -->
+<div id="page-home" class="page-section active">
+
+<section class="hero">
+  <div class="container">
+    <p class="hero-label fade-in">AI consultancy for serious businesses</p>
+    <h1 class="fade-in">Reason. Solution. Scale.</h1>
+    <p class="hero-sub fade-in">We help businesses find the reason for AI, build the right solution, and scale it across the organisation.</p>
+    <div class="fade-in"><a href="#" class="btn-primary" onclick="showPage('contact');return false">Talk to us</a></div>
+  </div>
+</section>
+
+<section class="trust">
+  <div class="container">
+    <p class="trust-label">Trusted by global brands. Partnered with the biggest companies in the world.</p>
+    <div class="trust-logos">
+      <span>Monster Energy</span><span>Sage</span><span>Smith &amp; Nephew</span><span>Relevant Solutions</span><span>Lenovo</span><span>Langtons</span><span>Ingersoll Rand</span>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <p class="section-label fade-in">What we do</p>
+    <h2 class="section-title fade-in">Three ways we make AI work for your business</h2>
+    <p class="section-desc fade-in">Most businesses know AI matters. Few know where to start, what to build, or how to get their people on board. That's where we come in.</p>
+    <div class="pillars">
+      <div class="pillar-card reason fade-in">
+        <p class="pillar-label">Reason</p>
+        <h3 class="pillar-title">Find the why</h3>
+        <p class="pillar-text">We assess whether AI will actually work for your business before you invest. Honest, practical consulting that tells you what will deliver results — and what won't.</p>
+        <a href="#" class="pillar-link" onclick="showPage('services');return false">Learn more &rarr;</a>
+      </div>
+      <div class="pillar-card solution fade-in">
+        <p class="pillar-label">Solution</p>
+        <h3 class="pillar-title">Build it right</h3>
+        <p class="pillar-text">Microsoft Copilot, Azure AI Foundry, custom builds. We deploy the right technology for your specific problem — not whatever's trending.</p>
+        <a href="#" class="pillar-link" onclick="showPage('services');return false">Learn more &rarr;</a>
+      </div>
+      <div class="pillar-card scale fade-in">
+        <p class="pillar-label">Scale</p>
+        <h3 class="pillar-title">Roll it out</h3>
+        <p class="pillar-text">Enterprise training, adoption programmes, compliance frameworks. We make sure your people actually use AI — and use it safely.</p>
+        <a href="#" class="pillar-link" onclick="showPage('services');return false">Learn more &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--navy);overflow:hidden;position:relative">
+  <div style="position:absolute;top:-100px;right:-150px;width:500px;height:500px;background:radial-gradient(circle,rgba(123,47,190,.2) 0%,transparent 60%);pointer-events:none"></div>
+  <div style="position:absolute;bottom:-80px;left:-120px;width:400px;height:400px;background:radial-gradient(circle,rgba(0,180,216,.12) 0%,transparent 60%);pointer-events:none"></div>
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center">
+      <div class="fade-in">
+        <p style="font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);margin-bottom:12px">Flagship product</p>
+        <h2 style="font-size:clamp(28px,4vw,40px);font-weight:700;color:rgba(255,255,255,.95);line-height:1.15;letter-spacing:-.5px;margin-bottom:16px">Compass</h2>
+        <p style="font-size:18px;color:rgba(255,255,255,.6);line-height:1.7;margin-bottom:16px">Your AI roadmap, built on reality — not hype.</p>
+        <p style="font-size:15px;color:rgba(255,255,255,.45);line-height:1.7;margin-bottom:32px">Compass is our proven methodology for helping businesses cut through the noise, identify where AI will genuinely deliver value, and build a clear plan to get there. It covers strategy, technology selection, compliance, and adoption — everything you need in one structured programme.</p>
+        <a href="#" class="btn-primary" style="background:linear-gradient(135deg,var(--cyan),var(--purple))" onclick="showPage('services');return false">Learn more about Compass</a>
+      </div>
+      <div class="fade-in">
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:36px 32px">
+          <div style="margin-bottom:24px;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.08)">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px">
+              <div style="width:36px;height:36px;border-radius:10px;background:rgba(214,25,110,.2);display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="3" stroke="#d6196e" stroke-width="1.5"/><path d="M8 2v2M8 12v2M2 8h2M12 8h2" stroke="#d6196e" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+              <p style="font-size:16px;font-weight:600;color:rgba(255,255,255,.9)">Discover</p>
+            </div>
+            <p style="font-size:13px;color:rgba(255,255,255,.4);line-height:1.6">We assess your business readiness, data maturity, and AI opportunity landscape.</p>
+          </div>
+          <div style="margin-bottom:24px;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.08)">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px">
+              <div style="width:36px;height:36px;border-radius:10px;background:rgba(123,47,190,.2);display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 16 16" fill="none"><rect x="3" y="3" width="10" height="10" rx="2" stroke="#7b2fbe" stroke-width="1.5"/><path d="M6 8h4M8 6v4" stroke="#7b2fbe" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+              <p style="font-size:16px;font-weight:600;color:rgba(255,255,255,.9)">Design</p>
+            </div>
+            <p style="font-size:13px;color:rgba(255,255,255,.4);line-height:1.6">We build your AI roadmap — technology, compliance, timeline, and investment.</p>
+          </div>
+          <div>
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px">
+              <div style="width:36px;height:36px;border-radius:10px;background:rgba(0,180,216,.2);display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M4 8l3 3 5-6" stroke="#00b4d8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <p style="font-size:16px;font-weight:600;color:rgba(255,255,255,.9)">Deliver</p>
+            </div>
+            <p style="font-size:13px;color:rgba(255,255,255,.4);line-height:1.6">We deploy, train, and support — making sure AI sticks across your organisation.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--white-pure)">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center">
+      <div class="fade-in">
+        <p class="section-label">About Hello AI</p>
+        <h2 class="section-title">Agnostic AI consultancy. No vendor bias. No hidden agenda.</h2>
+        <p class="section-desc" style="margin-top:16px">Hello AI is an agnostic AI consultancy that helps businesses navigate the complex and overwhelming world of AI solutions. We don't push products — we find what works for your business, regardless of vendor, platform, or technology.</p>
+        <p class="section-desc" style="margin-top:16px">Every engagement is powered by our flagship product — <strong style="color:var(--navy)">Compass</strong> — our proven methodology for cutting through the noise and giving your business a clear, actionable AI roadmap.</p>
+        <div style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap">
+          <a href="#" class="btn-primary" onclick="showPage('services');return false">Discover Compass</a>
+          <a href="#" class="btn-secondary" onclick="showPage('team');return false">Meet the team</a>
+        </div>
+      </div>
+      <div class="fade-in">
+        <div style="background:var(--white);border-radius:20px;padding:36px;border:1px solid var(--gray-100)">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px">
+            <div style="padding:16px 0;border-bottom:2px solid rgba(214,25,110,.15)">
+              <p style="font-size:34px;font-weight:700;line-height:1;background:linear-gradient(135deg,var(--magenta),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Global</p>
+              <p style="font-size:13px;color:var(--gray-500);margin-top:6px">Presence across UK, US &amp; UAE</p>
+            </div>
+            <div style="padding:16px 0;border-bottom:2px solid rgba(123,47,190,.15)">
+              <p style="font-size:34px;font-weight:700;line-height:1;background:linear-gradient(135deg,var(--purple),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">13,500+</p>
+              <p style="font-size:13px;color:var(--gray-500);margin-top:6px">Staff trained</p>
+            </div>
+            <div style="padding:16px 0;border-bottom:2px solid rgba(0,180,216,.15)">
+              <p style="font-size:22px;font-weight:700;line-height:1.2;background:linear-gradient(135deg,var(--indigo),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Microsoft, Lenovo &amp; Sage</p>
+              <p style="font-size:13px;color:var(--gray-500);margin-top:6px">Official partners</p>
+            </div>
+            <div style="padding:16px 0;border-bottom:2px solid rgba(59,31,142,.15)">
+              <p style="font-size:34px;font-weight:700;line-height:1;background:linear-gradient(135deg,var(--magenta),var(--indigo));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">78</p>
+              <p style="font-size:13px;color:var(--gray-500);margin-top:6px">AI rollouts consulted &amp; supported</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container"><div class="gradient-divider"></div></div>
+
+<section class="cta-section">
+  <div class="container">
+    <p class="section-label fade-in">Ready?</p>
+    <h2 class="section-title fade-in">Stop guessing. Start knowing.</h2>
+    <p class="section-desc fade-in">Get the same capability assessment that guides global brands — tailored for your business. 30-minute consultation. No obligation.</p>
+    <div class="fade-in"><a href="#" class="btn-primary" onclick="showPage('contact');return false">Book your assessment call</a></div>
+  </div>
+</section>
+
+</div>
+
+<!-- ════════════════════════════════════════ SERVICES ════════════════════════════════════════ -->
+<div id="page-services" class="page-section">
+
+<section class="hero" style="padding-bottom:60px">
+  <div class="container">
+    <p class="hero-label fade-in">Our services</p>
+    <h1 class="fade-in" style="font-size:clamp(32px,5vw,48px)">Everything your business needs to succeed with AI</h1>
+    <p class="hero-sub fade-in">From first conversation to full deployment. We cover strategy, build, compliance, and adoption — so nothing falls through the cracks.</p>
+  </div>
+</section>
+
+<section class="service-block">
+  <div class="container"><div class="service-grid">
+    <div class="fade-in">
+      <p style="font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--magenta);margin-bottom:12px">Reason</p>
+      <h2 class="section-title">Find out if AI will actually work for your business</h2>
+      <p class="section-desc">We'll tell you if AI will deliver results for your business — before you spend a penny. Most consultants sell you AI dreams. We give you cold, hard truth about whether your business can actually succeed with AI.</p>
+    </div>
+    <div class="fade-in"><ul class="service-points">
+      <li><span class="point-marker" style="background:var(--magenta)"></span><span><strong style="color:var(--navy)">The reality check.</strong> Our audit tells you exactly whether your data, processes, and people are ready to execute.</span></li>
+      <li><span class="point-marker" style="background:var(--magenta)"></span><span><strong style="color:var(--navy)">ROI you can defend to your board.</strong> Every recommendation comes with hard numbers: implementation costs, realistic timelines, and measurable returns.</span></li>
+      <li><span class="point-marker" style="background:var(--magenta)"></span><span><strong style="color:var(--navy)">Industry-specific playbooks.</strong> We've deployed AI in manufacturing, legal, energy, and consumer brands. Real-world strategies, not theory.</span></li>
+      <li><span class="point-marker" style="background:var(--magenta)"></span><span><strong style="color:var(--navy)">The feasibility filter.</strong> We kill bad ideas fast. If it won't work, we'll tell you straight — then show you what will.</span></li>
+    </ul></div>
+  </div></div>
+</section>
+
+<section class="service-block">
+  <div class="container"><div class="service-grid">
+    <div class="fade-in">
+      <p style="font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--purple);margin-bottom:12px">Solution</p>
+      <h2 class="section-title">Build and deploy the right AI for your problem</h2>
+      <p class="section-desc">Microsoft Copilot rollouts, Azure AI Foundry builds, custom agent and automation development. We match the technology to the problem.</p>
+    </div>
+    <div class="fade-in"><ul class="service-points">
+      <li><span class="point-marker" style="background:var(--purple)"></span><span><strong style="color:var(--navy)">Microsoft Copilot deployment.</strong> Full rollout programmes from pilot to enterprise-wide adoption, with prompt libraries and training.</span></li>
+      <li><span class="point-marker" style="background:var(--purple)"></span><span><strong style="color:var(--navy)">Azure AI Foundry.</strong> Custom AI solutions built on Microsoft's enterprise platform — document processing to predictive analytics.</span></li>
+      <li><span class="point-marker" style="background:var(--purple)"></span><span><strong style="color:var(--navy)">Custom agent builds.</strong> Bespoke AI agents designed around your specific business processes and integrated with your systems.</span></li>
+      <li><span class="point-marker" style="background:var(--purple)"></span><span><strong style="color:var(--navy)">Technology-agnostic advice.</strong> Copilot, Claude, ChatGPT, open source — we recommend what fits, not what pays us the biggest commission.</span></li>
+    </ul></div>
+  </div>
+  <div class="container" style="margin-top:64px">
+    <div class="fade-in">
+      <p style="font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--purple);margin-bottom:12px">Microsoft Copilot programmes</p>
+      <h3 style="font-size:24px;font-weight:700;color:var(--navy);margin-bottom:8px">Three ways to get started with Copilot</h3>
+      <p style="font-size:15px;color:var(--gray-600);max-width:480px">Whether you need a quick start or a full transformation, we've got a programme that fits.</p>
+    </div>
+    <div class="tiers fade-in">
+      <div class="tier-card">
+        <p class="tier-name">Kickstart</p>
+        <p class="tier-desc">Get up and running with Copilot fast. Ideal for teams ready to explore.</p>
+        <ul class="tier-features">
+          <li><span class="tier-check"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5.5L4 7.5L8 3" stroke="#7b2fbe" stroke-width="1.5" stroke-linecap="round"/></svg></span>Art of the Possible session</li>
+          <li><span class="tier-check"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5.5L4 7.5L8 3" stroke="#7b2fbe" stroke-width="1.5" stroke-linecap="round"/></svg></span>Prompt toolkit for your sector</li>
+          <li><span class="tier-check"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5.5L4 7.5L8 3" stroke="#7b2fbe" stroke-width="1.5" stroke-linecap="round"/></svg></span>Team training workshop</li>
+          <li><span class="tier-check"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5.5L4 7.5L8 3" stroke="#7b2fbe" stroke-width="1.5" stroke-linecap="round"/></svg></span>Quick-start configuration</li>
+        </ul>
+      </div>
+      <div class="tier-card featured">
+        <div style="background:rgba(123,47,190,.1);color:var(--purple);font-size:11px;font-weight:700;padding:4px 14px;border-radius:20px;display:inline-block;margin-bottom:16px;letter-spacing:.06em;text-transform:uppercase">Most popular</div>
+        <p class="tier-name">Accelerator</p>
+        <p class="tier-desc">A structured programme to embed Copilot across departments with measurable outcomes.</p>
+        <ul class="tier-features">
+          <li><span class="tier-check"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5.5L4 7.5L8 3" stroke="#7b2fbe" stroke-width="1.5" stroke-linecap="round"/></svg></span>Everything in Kickstart</li>
+          <li><span class="tier-check"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5.5L4 7.5L8 3" stroke="#7b2fbe" stroke-width="1.5" stroke-linecap="round"/></svg></span>Department-level discovery</li>
+          <li><span class="tier-check"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5.5L4 7.5L8 3" stroke="#7b2fbe" stroke-width="1.5" stroke-linecap="round"/></svg></span>Custom prompt libraries</li>
+          <li><span class="tier-check"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5.5L4 7.5L8 3" stroke="#7b2fbe" stroke-width="1.5" stroke-linecap="round"/></svg></span>Hackathon-style training</li>
+          <li><span class="tier-check"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5.5L4 7.5L8 3" stroke="#7b2fbe" stroke-width="1.5" stroke-linecap="round"/></svg></span>ROI measurement framework</li>
+        </ul>
+      </div>
+      <div class="tier-card">
+        <p class="tier-name">Champion Programme</p>
+        <p class="tier-desc">Full enterprise transformation. Build internal AI champions who drive adoption long after we leave.</p>
+        <ul class="tier-features">
+          <li><span class="tier-check"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5.5L4 7.5L8 3" stroke="#7b2fbe" stroke-width="1.5" stroke-linecap="round"/></svg></span>Everything in Accelerator</li>
+          <li><span class="tier-check"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5.5L4 7.5L8 3" stroke="#7b2fbe" stroke-width="1.5" stroke-linecap="round"/></svg></span>AI champion training</li>
+          <li><span class="tier-check"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5.5L4 7.5L8 3" stroke="#7b2fbe" stroke-width="1.5" stroke-linecap="round"/></svg></span>Governance framework</li>
+          <li><span class="tier-check"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5.5L4 7.5L8 3" stroke="#7b2fbe" stroke-width="1.5" stroke-linecap="round"/></svg></span>Ongoing advisory support</li>
+          <li><span class="tier-check"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5.5L4 7.5L8 3" stroke="#7b2fbe" stroke-width="1.5" stroke-linecap="round"/></svg></span>Executive reporting</li>
+        </ul>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<section class="service-block">
+  <div class="container"><div class="service-grid">
+    <div class="fade-in">
+      <p style="font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--navy);margin-bottom:12px">Compliance &amp; Security</p>
+      <h2 class="section-title">Sleep at night knowing your AI won't land you in court</h2>
+      <p class="section-desc">AI regulation is coming fast. We make sure you're ahead of it, not scrambling when enforcement starts.</p>
+    </div>
+    <div class="fade-in"><ul class="service-points">
+      <li><span class="point-marker" style="background:var(--navy)"></span><span><strong style="color:var(--navy)">AI regulation roadmap.</strong> We translate the incoming AI Act, GDPR implications, and sector-specific rules into an actionable compliance plan.</span></li>
+      <li><span class="point-marker" style="background:var(--navy)"></span><span><strong style="color:var(--navy)">Data governance.</strong> Most companies have data chaos. We build frameworks that protect you legally while still letting you use AI effectively.</span></li>
+      <li><span class="point-marker" style="background:var(--navy)"></span><span><strong style="color:var(--navy)">Third-party AI risk assessment.</strong> We audit what data you're exposing, what rights you're signing away, and where you're creating liability.</span></li>
+      <li><span class="point-marker" style="background:var(--navy)"></span><span><strong style="color:var(--navy)">Incident response planning.</strong> When something goes wrong with AI — and it will — you need a plan. We build it before you need it.</span></li>
+    </ul></div>
+  </div></div>
+</section>
+
+<section class="service-block">
+  <div class="container"><div class="service-grid">
+    <div class="fade-in">
+      <p style="font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan-dark);margin-bottom:12px">Scale</p>
+      <h2 class="section-title">Make sure your people actually use it</h2>
+      <p class="section-desc">The best AI strategy in the world is worthless if nobody adopts it. We've trained thousands of people across dozens of departments and we know what works.</p>
+    </div>
+    <div class="fade-in"><ul class="service-points">
+      <li><span class="point-marker" style="background:var(--cyan)"></span><span><strong style="color:var(--navy)">Enterprise training programmes.</strong> Hands-on workshops that teach your people to use AI tools in their actual workflows — not theory they forget by Friday.</span></li>
+      <li><span class="point-marker" style="background:var(--cyan)"></span><span><strong style="color:var(--navy)">Department-level hackathons.</strong> Intensive sessions where teams solve real business problems with AI tools. Proven across 33+ department rollouts.</span></li>
+      <li><span class="point-marker" style="background:var(--cyan)"></span><span><strong style="color:var(--navy)">Change management.</strong> AI adoption fails because of people, not technology. We build the internal champions and support structures that make it stick.</span></li>
+      <li><span class="point-marker" style="background:var(--cyan)"></span><span><strong style="color:var(--navy)">Ongoing advisory.</strong> We don't disappear after training day. Continued support to answer questions, solve problems, and keep momentum going.</span></li>
+    </ul></div>
+  </div></div>
+</section>
+
+<div class="container"><div class="gradient-divider"></div></div>
+<section class="cta-section">
+  <div class="container">
+    <p class="section-label fade-in">Ready to start?</p>
+    <h2 class="section-title fade-in">Let's talk about what AI can do for your business</h2>
+    <p class="section-desc fade-in">30-minute consultation. No obligation. We'll tell you honestly if this is right for you.</p>
+    <div class="fade-in"><a href="#" class="btn-primary" onclick="showPage('contact');return false">Book your assessment call</a></div>
+  </div>
+</section>
+
+</div>
+
+<!-- ════════════════════════════════════════ TEAM ════════════════════════════════════════ -->
+<div id="page-team" class="page-section">
+
+<section class="hero" style="padding-bottom:40px">
+  <div class="container">
+    <p class="hero-label fade-in">Meet the team</p>
+    <h1 class="fade-in" style="font-size:clamp(32px,5vw,48px)">Real people. Real experience. No theory.</h1>
+    <p class="hero-sub fade-in">Hello AI isn't a big consulting firm with graduate analysts running your project. You work directly with the people who've built, deployed, and scaled AI across global organisations.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="team-grid">
+      <div class="team-card fade-in">
+        <div class="team-photo">DB</div>
+        <div class="team-info">
+          <h3 class="team-name">Dan Boyles</h3>
+          <p class="team-role">Founder &amp; CEO</p>
+          <p class="team-bio">Dan built Hello AI from a simple conviction: businesses deserve honest answers about AI, not sales pitches disguised as strategy. He's led AI engagements with Monster Energy, Smith &amp; Nephew, Lenovo, and top-tier legal firms — and he's turned down more projects than he's accepted, because telling a client "not yet" is better than taking their money and failing.</p>
+        </div>
+      </div>
+      <div class="team-card fade-in">
+        <div class="team-photo">LO</div>
+        <div class="team-info">
+          <h3 class="team-name">Luis Otton</h3>
+          <p class="team-role">Chief Operating Officer</p>
+          <p class="team-bio">Luis keeps the engine running. While Dan is in front of clients, Luis makes sure every engagement is delivered on time, on scope, and to the standard Hello AI is known for. He manages the operational backbone of a consultancy that spans three continents — from project planning to client communications and commercial operations.</p>
+        </div>
+      </div>
+      <div class="team-card fade-in">
+        <div class="team-photo">RF</div>
+        <div class="team-info">
+          <h3 class="team-name">Rob Fawcett</h3>
+          <p class="team-role">Compliance &amp; Governance Lead</p>
+          <p class="team-bio">Rob is the person who makes sure your AI deployment doesn't create legal, regulatory, or reputational risk. He specialises in AI governance frameworks, data protection compliance, and the practical security controls that enterprises need before they can deploy AI at scale.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--white-pure)">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start">
+      <div class="fade-in">
+        <p class="section-label">Our story</p>
+        <h2 class="section-title">Built on honesty, not hype</h2>
+        <p style="font-size:15px;color:var(--gray-600);line-height:1.8;margin-top:16px">Hello AI started because the AI consulting market was broken. Big firms were charging six figures to tell businesses what they wanted to hear. Vendors were pushing products whether they fit or not. And business owners were left confused, overwhelmed, and out of pocket.</p>
+        <p style="font-size:15px;color:var(--gray-600);line-height:1.8;margin-top:16px">We took a different approach. Start with honesty. If AI isn't right for your business yet, we'll tell you. If your data isn't ready, we'll show you what to fix first. If a cheaper tool does the job, we'll recommend it.</p>
+        <p style="font-size:15px;color:var(--gray-600);line-height:1.8;margin-top:16px">That approach worked. Within four months, Hello AI hit six-figure revenue. Within a year, we were working with global brands across three continents. Not because we promised the most — but because we delivered what we said we would.</p>
+      </div>
+      <div class="fade-in">
+        <div style="background:var(--white);border-radius:20px;padding:36px;border:1px solid var(--gray-100)">
+          <h3 style="font-size:18px;font-weight:700;color:var(--navy);margin-bottom:24px">How we're different</h3>
+          <div style="margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--gray-100)">
+            <p style="font-size:14px;font-weight:700;color:var(--navy);margin-bottom:4px">We say no</p>
+            <p style="font-size:13px;color:var(--gray-600);line-height:1.6">If AI isn't right for you, we'll tell you. We'd rather lose a deal than set you up to fail.</p>
+          </div>
+          <div style="margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--gray-100)">
+            <p style="font-size:14px;font-weight:700;color:var(--navy);margin-bottom:4px">We're practitioners, not theorists</p>
+            <p style="font-size:13px;color:var(--gray-600);line-height:1.6">Every recommendation comes from real deployments at real companies.</p>
+          </div>
+          <div style="margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--gray-100)">
+            <p style="font-size:14px;font-weight:700;color:var(--navy);margin-bottom:4px">We're technology-agnostic</p>
+            <p style="font-size:13px;color:var(--gray-600);line-height:1.6">We recommend what fits your business, not what pays us the biggest partner fee.</p>
+          </div>
+          <div>
+            <p style="font-size:14px;font-weight:700;color:var(--navy);margin-bottom:4px">We think globally</p>
+            <p style="font-size:13px;color:var(--gray-600);line-height:1.6">Offices in the UK, US, and UAE. We understand different markets, regulations, and cultures.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container"><div class="gradient-divider"></div></div>
+<section class="cta-section">
+  <div class="container">
+    <p class="section-label fade-in">Work with us</p>
+    <h2 class="section-title fade-in">Ready to have an honest conversation about AI?</h2>
+    <p class="section-desc fade-in">No sales pitch. No pressure. Just a straight conversation about what AI can realistically do for your business.</p>
+    <div class="fade-in"><a href="#" class="btn-primary" onclick="showPage('contact');return false">Book your assessment call</a></div>
+  </div>
+</section>
+
+</div>
+
+<!-- ════════════════════════════════════════ CONTACT ════════════════════════════════════════ -->
+<div id="page-contact" class="page-section">
+
+<section class="hero" style="padding-bottom:40px">
+  <div class="container">
+    <p class="hero-label fade-in">Get in touch</p>
+    <h1 class="fade-in" style="font-size:clamp(32px,5vw,48px)">Let's have an honest conversation</h1>
+    <p class="hero-sub fade-in">30-minute assessment call. No obligation. We'll tell you straight whether AI is right for your business — and if it is, what to do next.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="fade-in">
+        <h2 style="font-size:22px;font-weight:700;color:var(--navy);margin-bottom:8px">Book your assessment call</h2>
+        <p style="font-size:14px;color:var(--gray-500);margin-bottom:28px">Fill in the form below and we'll be in touch within 24 hours.</p>
+        <form class="contact-form" id="contactForm" onsubmit="handleSubmit(event)">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+            <div class="form-group"><label for="fn">First name</label><input type="text" id="fn" required></div>
+            <div class="form-group"><label for="ln">Last name</label><input type="text" id="ln" required></div>
+          </div>
+          <div class="form-group"><label for="em">Work email</label><input type="email" id="em" required></div>
+          <div class="form-group"><label for="co">Company</label><input type="text" id="co" required></div>
+          <div class="form-group"><label for="ro">Your role</label><input type="text" id="ro" placeholder="e.g. CEO, Head of IT, Operations Director"></div>
+          <div class="form-group"><label for="in">What are you interested in?</label><select id="in"><option value="">Select an option</option><option>AI strategy &amp; consulting</option><option>Microsoft Copilot deployment</option><option>Custom AI build</option><option>Compliance &amp; governance</option><option>Training &amp; adoption</option><option>General enquiry</option></select></div>
+          <div class="form-group"><label for="msg">Tell us about your situation</label><textarea id="msg" rows="4" placeholder="What's prompting your interest in AI? Any specific challenges or goals?"></textarea></div>
+          <button type="submit" class="btn-primary" style="width:100%;text-align:center;padding:14px 32px">Book your assessment call</button>
+          <p style="font-size:12px;color:var(--gray-400);margin-top:12px;text-align:center">No spam. No mailing list. Just a conversation.</p>
+        </form>
+        <div id="thankYou" style="display:none;text-align:center;padding:48px 24px;background:var(--white-pure);border-radius:20px;border:1px solid var(--gray-100)">
+          <div style="width:56px;height:56px;border-radius:50%;background:rgba(123,47,190,.1);display:flex;align-items:center;justify-content:center;margin:0 auto 20px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#7b2fbe" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3 style="font-size:22px;font-weight:700;color:var(--navy);margin-bottom:8px">Thanks for getting in touch</h3>
+          <p style="font-size:15px;color:var(--gray-600);max-width:360px;margin:0 auto">We'll be in touch within 24 hours to schedule your assessment call.</p>
+        </div>
+      </div>
+      <div class="fade-in">
+        <h3 style="font-size:18px;font-weight:700;color:var(--navy);margin-bottom:16px">Global offices</h3>
+        <div class="office-card"><h4>United Kingdom</h4><p>Dunstable, Bedfordshire<br>England</p></div>
+        <div class="office-card"><h4>United States</h4><p>Houston, Texas</p></div>
+        <div class="office-card"><h4>United Arab Emirates</h4><p>Dubai</p></div>
+        <div style="margin-top:32px">
+          <h3 style="font-size:18px;font-weight:700;color:var(--navy);margin-bottom:16px">Direct contact</h3>
+          <div style="margin-bottom:12px"><p style="font-size:13px;color:var(--gray-500);margin-bottom:2px">Email</p><a href="mailto:hello@hello-ai.co.uk" style="font-size:15px;font-weight:500;color:var(--purple)">hello@hello-ai.co.uk</a></div>
+          <div><p style="font-size:13px;color:var(--gray-500);margin-bottom:2px">LinkedIn</p><a href="#" style="font-size:15px;font-weight:500;color:var(--purple)">Hello AI Collective</a></div>
+        </div>
+        <div style="margin-top:40px">
+          <h3 style="font-size:18px;font-weight:700;color:var(--navy);margin-bottom:16px">Common questions</h3>
+          <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">How is this different from a strategy consultant?</div><div class="faq-a">A strategy consultant tells you what AI can do. We assess whether your business can actually execute it. We identify capability gaps — data quality, process maturity, team readiness — then help you fix them first.</div></div>
+          <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">What if we're not ready for AI?</div><div class="faq-a">That's valuable insight. Knowing you're not ready saves you tens or hundreds of thousands on a failed project. We give you a clear roadmap to build the capabilities you need.</div></div>
+          <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">What industries do you work with?</div><div class="faq-a">Technology (Lenovo, Sage), consumer brands (Monster Energy), medical devices (Smith &amp; Nephew), industrial distribution (Relevant Solutions, Ingersoll Rand), and professional services (Langtons).</div></div>
+          <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">How much does it cost?</div><div class="faq-a">Every engagement is different. We offer programmes from focused Copilot kickstarts to full enterprise AI transformation. The assessment call is free — we'll give you an honest view before you commit.</div></div>
+          <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Do you do implementation or just strategy?</div><div class="faq-a">Both. We always start with the assessment to ensure you're set up for success. Then we do strategy, build, compliance, and training — the full lifecycle.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<!-- ════════════════════════════════════════ FOOTER ════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo" style="margin-bottom:4px;display:inline-flex" onclick="showPage('home');return false">
+          <span class="nav-logo-hello" style="color:rgba(255,255,255,.9)">Hello</span><span class="nav-logo-ai">AI</span>
+          <span class="nav-logo-collective" style="color:rgba(255,255,255,.5)">Collective</span>
+        </a>
+        <p>Practical AI consultancy for businesses that can't afford to get it wrong. Strategy, implementation, adoption, compliance.</p>
+      </div>
+      <div><h4>Pages</h4><ul><li><a href="#" onclick="showPage('services');return false">Services</a></li><li><a href="#" onclick="showPage('team');return false">Meet the team</a></li><li><a href="#" onclick="showPage('contact');return false">Contact</a></li></ul></div>
+      <div><h4>Services</h4><ul><li><a href="#" onclick="showPage('services');return false">AI consulting</a></li><li><a href="#" onclick="showPage('services');return false">Build &amp; deploy</a></li><li><a href="#" onclick="showPage('services');return false">Compliance</a></li><li><a href="#" onclick="showPage('services');return false">Training</a></li></ul></div>
+      <div><h4>Offices</h4><ul><li><a href="#">Dunstable, UK</a></li><li><a href="#">Houston, US</a></li><li><a href="#">Dubai, UAE</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Hello AI Collective. All rights reserved.</span>
+      <span>Registered in England &amp; Wales</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function showPage(page) {
+  document.querySelectorAll('.page-section').forEach(function(s) { s.classList.remove('active'); });
+  var el = document.getElementById('page-' + page);
+  if (el) el.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  document.getElementById('navLinks').classList.remove('open');
+  setTimeout(function() {
+    el.querySelectorAll('.fade-in').forEach(function(f) { observer.observe(f); });
+  }, 100);
+}
+
+function handleSubmit(e) {
+  e.preventDefault();
+  document.getElementById('contactForm').style.display = 'none';
+  document.getElementById('thankYou').style.display = 'block';
+}
+
+document.getElementById('hamburger').addEventListener('click', function() {
+  document.getElementById('navLinks').classList.toggle('open');
+});
+
+window.addEventListener('scroll', function() {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 10);
+});
+
+var observer = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry) {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(function(el) { observer.observe(el); });
+</script>
+
+</body>
+</html>
